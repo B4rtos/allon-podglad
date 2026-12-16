@@ -1,0 +1,183 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AllON – kreatywne studio AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#000;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit}
+:focus-visible{outline:3px solid #7DF9FF;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:clamp(20px,4vw,40px);padding-right:clamp(20px,4vw,40px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:500;font-size:17px;text-decoration:none;transition:background-color .2s,color .2s}
+.pill-w{background:#fff;color:#000}.pill-w:hover{background:#D8FCFF}
+.lnk{font-size:17px;font-weight:500;text-decoration:none;color:#7DF9FF}.lnk:hover{text-decoration:underline}
+.nl{text-decoration:none}
+@media (max-width:620px){.nl{display:none}}
+/* hologram */
+.stage{position:relative;perspective:1000px;display:flex;align-items:center;justify-content:center}
+.globe{position:relative;transform-style:preserve-3d;animation:rot 22s linear infinite}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(125,249,255,.55);box-shadow:0 0 12px rgba(125,249,255,.25),inset 0 0 12px rgba(125,249,255,.15)}
+.ring.v{border-color:rgba(180,140,255,.5)}
+@keyframes rot{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+.cone{position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);background:linear-gradient(to top,rgba(125,249,255,.32),rgba(125,249,255,.03) 85%,transparent)}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 3px,rgba(0,0,0,.28) 3px 4px);mix-blend-mode:multiply}
+.flick{animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.72}48%{opacity:1}72%{opacity:.9}73%{opacity:1}}
+.holo-text{background:linear-gradient(100deg,#7DF9FF 0%,#B48CFF 45%,#FF9BE0 70%,#C6FF9B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.node{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;color:#DFFEFF;border:1.5px solid rgba(125,249,255,.6);box-shadow:0 0 18px rgba(125,249,255,.35),inset 0 0 18px rgba(125,249,255,.2);background:radial-gradient(circle,rgba(125,249,255,.18),rgba(0,0,0,0) 70%)}
+.svc{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between;padding:36px 0;border-top:1px solid #2B2B2E}
+.masonry{columns:3 300px;column-gap:20px}
+.pin{break-inside:avoid;margin:0 0 20px;display:block}
+.pin-img{border-radius:20px;overflow:hidden;position:relative}
+.field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:#A1A1A6}
+.field input,.field select,.field textarea{font:inherit;font-size:18px;color:#fff;background:transparent;border:0;border-bottom:1px solid #48484C;padding:10px 0;border-radius:0;width:100%}
+.field select option{color:#000}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:#7DF9FF}
+@media (prefers-reduced-motion:reduce){.globe,.flick{animation:none}}
+</style>
+</head><body>
+<div style="font-family: Geist, system-ui, sans-serif; color: #F5F5F7; background: #000">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255,255,255,.08)">
+  <div class="wrap" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" style="text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.03em">AllON</a>
+    <nav aria-label="Główna" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; color: #D2D2D7">
+      <a class="nl" href="#uslugi">Usługi</a>
+      <a class="nl" href="#prace">Prace</a>
+      <a class="nl" href="#zespol">Zespół</a>
+      <a href="#kontakt" style="text-decoration: none; color: #000; background: #7DF9FF; padding: 7px 16px; border-radius: 999px; font-weight: 500">Wyceń projekt</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position: relative; overflow: hidden; padding: clamp(64px, 9vw, 120px) 0 clamp(72px, 9vw, 120px)">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 5vw, 72px)">
+    <div style="flex: 1 1 480px; min-width: 0">
+      <h1 style="margin: 0; font-size: clamp(48px, 6.6vw, 96px); font-weight: 700; letter-spacing: -0.055em; line-height: .93">Kreatywne studio z&nbsp;zespołem&nbsp;AI.</h1>
+      <p style="margin: 28px 0 0; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #A1A1A6; max-width: 26em">Reklamy wideo, grafiki i strony dla firm. Agenci AI robią pracę, a człowiek odpowiada za każdy oddany plik.</p>
+      <div style="margin-top: 36px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap">
+        <a href="#kontakt" class="pill pill-w">Wyceń projekt</a>
+        <a href="#prace" class="lnk">Zobacz prace</a>
+      </div>
+    </div>
+    <div class="stage flick" role="img" aria-label="Hologram: obracająca się, świecąca kula z siatki unosząca się nad projektorem" style="flex: 1 1 420px; min-width: 0; height: clamp(380px, 42vw, 540px)">
+      <div class="cone" style="bottom: 34px; width: min(440px, 92%); height: 78%"></div>
+      <div class="globe" style="width: clamp(220px, 24vw, 300px); height: clamp(220px, 24vw, 300px); margin-bottom: 70px">
+        <div class="ring" style="transform: rotateY(0deg)"></div>
+        <div class="ring" style="transform: rotateY(30deg)"></div>
+        <div class="ring v" style="transform: rotateY(60deg)"></div>
+        <div class="ring" style="transform: rotateY(90deg)"></div>
+        <div class="ring" style="transform: rotateY(120deg)"></div>
+        <div class="ring v" style="transform: rotateY(150deg)"></div>
+        <div class="ring" style="transform: rotateX(90deg)"></div>
+        <div class="ring v" style="transform: rotateX(90deg) translateZ(70px) scale(.86)"></div>
+        <div class="ring v" style="transform: rotateX(90deg) translateZ(-70px) scale(.86)"></div>
+        <div class="ring" style="transform: rotateX(90deg) translateZ(118px) scale(.5)"></div>
+        <div class="ring" style="transform: rotateX(90deg) translateZ(-118px) scale(.5)"></div>
+      </div>
+      <div style="position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); width: min(300px, 70%); height: 36px; border-radius: 50%; background: radial-gradient(closest-side, rgba(125,249,255,.85), rgba(125,249,255,.25) 55%, transparent); filter: blur(2px)"></div>
+      <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(220px, 52%); height: 30px; border-radius: 50%; background: #111214; border-top: 1px solid #3A3A3E"></div>
+      <div class="scan"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="uslugi" style="background: #fff; color: #1D1D1F; padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <h2 style="margin: 0 0 56px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700; max-width: 14ch">Co dla Ciebie zrobimy.</h2>
+    <div class="svc" style="border-top-color: #D2D2D7"><h3 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.035em; font-weight: 600">Reklamy wideo AI</h3><p style="margin: 0; font-size: 19px; line-height: 1.5; color: #6E6E73; max-width: 26em">Krótkie rolki 9:16 na Facebooka, Instagram i TikToka, od scenariusza po napisy.</p></div>
+    <div class="svc" style="border-top-color: #D2D2D7"><h3 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.035em; font-weight: 600">Grafiki do social media</h3><p style="margin: 0; font-size: 19px; line-height: 1.5; color: #6E6E73; max-width: 26em">Posty, karuzele i okładki w jednym spójnym stylu marki.</p></div>
+    <div class="svc" style="border-top-color: #D2D2D7"><h3 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.035em; font-weight: 600">Strony i landing page</h3><p style="margin: 0; font-size: 19px; line-height: 1.5; color: #6E6E73; max-width: 26em">Jedna strona, która tłumaczy ofertę i zbiera zapytania.</p></div>
+    <div class="svc" style="border-top-color: #D2D2D7; border-bottom: 1px solid #D2D2D7"><h3 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.035em; font-weight: 600">Wizualizacje</h3><p style="margin: 0; font-size: 19px; line-height: 1.5; color: #6E6E73; max-width: 26em">Produkt, witryna albo stoisko pokazane, zanim powstaną naprawdę.</p></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="prace" style="background: #F5F5F7; color: #1D1D1F; padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <h2 style="margin: 0 0 56px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Prace.</h2>
+    <div class="masonry">
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 9 / 16; background: #000">
+          <video src="ShowON_rolka_9x16.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Rolka ShowON w formacie pionowym" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">ShowON</strong><br><span style="color: #6E6E73">Reklama wideo AI, 12 s, 9:16</span></figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 4 / 3; background: #000; padding: 18px 18px 0">
+          <div style="height: 100%; border-radius: 10px 10px 0 0; background: #000; border: 1px solid #2B2B2E; border-bottom: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding-top: 28px">
+            <div style="font-size: 30px; font-weight: 700; letter-spacing: -0.05em; color: #F5F5F7">Beyond Display.</div>
+            <div style="margin-top: 10px; width: 46%; height: 6px; border-radius: 3px; background: #3A3A3C"></div>
+            <div style="margin-top: 18px; width: 82%; flex: 1; border-radius: 10px 10px 0 0; background: radial-gradient(100% 80% at 50% 10%, #6B5238, #17120E); display: flex; align-items: flex-start; justify-content: center; padding-top: 18px"><span style="font-size: 24px; font-weight: 800; letter-spacing: .04em; color: #9CC8FF; text-shadow: 0 0 10px #3D8BFF">NOWA KOLEKCJA</span></div>
+          </div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">ShowON</strong><br><span style="color: #6E6E73">Strona produktu i koncepcje witryn</span></figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 1 / 1; background: #0A0A0C; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px">
+          <div style="border-radius: 12px; background: radial-gradient(100% 70% at 50% 0%, #5B4632, #120E0B)"></div>
+          <div style="border-radius: 12px; background: #000; display: flex; align-items: center; justify-content: center"><span style="font-size: 26px; font-weight: 800; color: #9CC8FF; text-shadow: 0 0 10px #3D8BFF">ON</span></div>
+          <div style="border-radius: 12px; background: linear-gradient(#1F2328, #0B0D10)"></div>
+          <div style="border-radius: 12px; background: radial-gradient(100% 70% at 50% 0%, #6E5A44, #1B1510)"></div>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">ShowON</strong><br><span style="color: #6E6E73">Seria wizualizacji do social media</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="zespol" style="padding: clamp(96px, 12vw, 160px) 0; overflow: hidden">
+  <div class="wrap">
+    <h2 style="margin: 0; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700; max-width: 16ch">Siedmiu agentów. Jeden człowiek od jakości.</h2>
+    <p style="margin: 24px 0 64px; font-size: 21px; line-height: 1.5; color: #A1A1A6; max-width: 32em">Każdy agent ma jedną rolę. Zlecenie przechodzi przez nich po kolei, a przed oddaniem ogląda je człowiek.</p>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 40px 20px; position: relative">
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">Ar</div><div><div style="font-size: 17px; font-weight: 600">ArchitektON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">prowadzi zlecenie</div></div></li>
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">Sc</div><div><div style="font-size: 17px; font-weight: 600">ScoutON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">szuka inspiracji</div></div></li>
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">Re</div><div><div style="font-size: 17px; font-weight: 600">ResearcherON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">bada rynek i odbiorców</div></div></li>
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">De</div><div><div style="font-size: 17px; font-weight: 600">DesignerON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">projektuje</div></div></li>
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">Cr</div><div><div style="font-size: 17px; font-weight: 600">CreatorON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">tworzy wideo i grafikę</div></div></li>
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">Dv</div><div><div style="font-size: 17px; font-weight: 600">DeveloperON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">buduje strony</div></div></li>
+      <li style="display: flex; flex-direction: column; gap: 14px"><div class="node">Co</div><div><div style="font-size: 17px; font-weight: 600">ControllerON</div><div style="font-size: 15px; color: #A1A1A6; margin-top: 4px">sprawdza jakość</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background: #fff; color: #1D1D1F; padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <h2 style="margin: 0 0 56px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Jak zamówić.</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px 32px">
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">1</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Brief</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Piszesz, co reklamujesz, komu i gdzie.</p></li>
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">2</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Koncepcja i wycena</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Dostajesz pomysł, kadry próbne i cenę przed startem.</p></li>
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">3</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Realizacja</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Gotowe pliki z jedną rundą poprawek w cenie.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" style="padding: clamp(96px, 12vw, 160px) 0 0">
+  <div class="wrap">
+    <h2 style="margin: 0; font-size: clamp(56px, 10vw, 128px); letter-spacing: -0.055em; line-height: .92; font-weight: 700; max-width: 10ch">Masz projekt? Pokaż brief.</h2>
+    <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 64px">
+      <div style="flex: 1 1 280px; min-width: 0">
+        <p style="margin: 0; font-size: 21px; line-height: 1.5; color: #A1A1A6; max-width: 20em">Odpiszemy z koncepcją i wyceną. Możesz też zamówić przez Useme.</p>
+        <p style="margin: 32px 0 0; font-size: 19px; line-height: 1.8">[E-MAIL]<br>[PROFIL USEME]</p>
+      </div>
+      <form style="flex: 1.4 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px">
+        <label class="field">Imię<input type="text" name="imie" autocomplete="given-name"></label>
+        <label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
+        <label class="field" style="grid-column: 1 / -1">Czego potrzebujesz<select name="usluga"><option>Reklama wideo AI</option><option>Grafiki do social media</option><option>Strona lub landing page</option><option>Wizualizacja</option><option>Coś innego</option></select></label>
+        <label class="field" style="grid-column: 1 / -1">Brief<textarea name="brief" rows="3" style="resize: vertical"></textarea></label>
+        <label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #A1A1A6"><input type="checkbox" name="zgoda" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #7DF9FF">Zgadzam się na kontakt w sprawie tego zapytania. Dane wykorzystamy tylko w tym celu.</label>
+        <div style="grid-column: 1 / -1"><button type="button" class="pill pill-w" style="border: 0; font-family: inherit; cursor: pointer">Wyślij brief</button></div>
+      </form>
+    </div>
+  </div>
+  <footer class="wrap" style="margin-top: clamp(96px, 10vw, 140px); padding-bottom: 28px; font-size: 13px; color: #86868B">
+    <div style="border-top: 1px solid #2B2B2E; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>AllON. Projekty: ShowON.</span><span>© 2026</span></div>
+  </footer>
+</section>
+
+</div>
+</body></html>

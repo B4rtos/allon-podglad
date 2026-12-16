@@ -1,0 +1,271 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShowON – Beyond Display</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:inherit}
+:focus-visible{outline:3px solid #2F7BFF;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:clamp(20px,4vw,40px);padding-right:clamp(20px,4vw,40px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:500;font-size:17px;text-decoration:none;transition:background-color .2s}
+.pill-w{background:#fff;color:#000}.pill-w:hover{background:#DADDE3}
+.lnk{font-size:17px;font-weight:500;text-decoration:none;color:#5EA2FF}.lnk:hover{text-decoration:underline}
+.led{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle,#BFE0FF 0 34%,#3D8BFF 46%,transparent 62%);font-weight:900;letter-spacing:.02em;line-height:.95;text-transform:uppercase}
+.glow{filter:drop-shadow(0 0 6px rgba(70,150,255,.9)) drop-shadow(0 0 22px rgba(47,123,255,.55))}
+.ledgrid{background-image:radial-gradient(circle,rgba(120,170,255,.10) 0 30%,transparent 45%)}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;opacity:0;animation:cyc 12s infinite}
+.msg:nth-child(2){animation-delay:4s}.msg:nth-child(3){animation-delay:8s}
+@keyframes cyc{0%{opacity:0}3%{opacity:1}30%{opacity:1}33%{opacity:0}100%{opacity:0}}
+.spin{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}.msg:first-child{opacity:1}.spin{animation:none}}
+@media (max-width:560px){.nl{display:none}.lh{background-size:4px 4px!important}}
+.tile{border-radius:28px;overflow:hidden;padding:0 0 32px;display:flex;flex-direction:column}
+.tv{position:relative;height:240px;overflow:hidden}
+.tt{margin:28px 28px 0;font-size:28px;letter-spacing:-0.035em;font-weight:700;line-height:1.1}
+.td{margin:10px 28px 0;font-size:17px;line-height:1.5;color:inherit;opacity:.78}
+.tf{margin:16px 28px 0;font-size:14px;font-weight:500;color:#6E6E73}
+.masonry{columns:3 300px;column-gap:20px}
+.pin{break-inside:avoid;margin:0 0 20px;display:block}
+.pin-img{border-radius:20px;overflow:hidden;position:relative}
+.field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:#A1A1A6}
+.field input,.field select,.field textarea{font:inherit;font-size:18px;color:#fff;background:transparent;border:0;border-bottom:1px solid #48484C;padding:10px 0;border-radius:0;width:100%}
+.field select option{color:#000}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:#5EA2FF}
+</style>
+</head><body>
+<div style="font-family: Geist, system-ui, sans-serif; color: #1D1D1F; background: #fff">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px)">
+  <div class="wrap" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" style="text-decoration: none; color: #fff; font-weight: 700; font-size: 19px; letter-spacing: -0.02em">ShowON <span style="font-weight: 400; color: #86868B">Beyond Display</span></a>
+    <nav aria-label="Główna" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; color: #D2D2D7">
+      <a class="nl" href="#technologie" style="text-decoration: none">Technologie</a>
+            <a class="nl" href="#dla-kogo" style="text-decoration: none">Dla kogo</a>
+      <a class="nl" href="#wspolpraca" style="text-decoration: none">Współpraca</a>
+      <a href="#kontakt" style="text-decoration: none; color: #fff; background: #2F7BFF; padding: 7px 16px; border-radius: 999px; font-weight: 500">Demo</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" style="background: #000; color: #F5F5F7; padding: clamp(72px, 10vw, 128px) 0 0; text-align: center; overflow: hidden">
+  <div class="wrap">
+    <h1 style="margin: 0 auto; font-size: clamp(56px, 10vw, 128px); font-weight: 700; letter-spacing: -0.055em; line-height: .92; max-width: 11ch">Obraz tam, gdzie go nie było.</h1>
+    <p style="margin: 28px auto 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: #A1A1A6; max-width: 32em; font-weight: 400">Transparentne ekrany, hologramy i interaktywne witryny. Sprowadzamy najnowsze technologie wyświetlania i dopasowujemy je do Twojego sklepu, salonu albo wydarzenia.</p>
+    <div style="margin-top: 36px; display: flex; gap: 28px; justify-content: center; align-items: center; flex-wrap: wrap">
+      <a href="#kontakt" class="pill pill-w">Zapytaj o demo</a>
+      <a href="#technologie" class="lnk">Zobacz technologie</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top: clamp(56px, 7vw, 96px)">
+    <div style="position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 28px 28px 0 0; overflow: hidden; background: #000">
+      <video src="ShowON_rolka_16x9.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Rolka ShowON: folia LED na szybie, transparentny panel LED, OLED w gablocie, hologram 3D i inteligentne lustro" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+    </div>
+  </div>
+</section>
+
+<section style="padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <p style="margin: 0; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; max-width: 18ch; color: #1D1D1F">Ekran, przez który widać. I obraz, który wisi w powietrzu.</p>
+    <p style="margin: 32px 0 0; font-size: 21px; line-height: 1.5; color: #6E6E73; max-width: 34em">Nie sprzedajemy samych ekranów. Dobieramy technologię, projektujemy instalację, robimy treści i dbamy, żeby wszystko działało. Od jednej witryny po całą sieć sklepów.</p>
+  </div>
+</section>
+
+<section id="technologie" style="padding: 0 0 clamp(96px, 12vw, 160px)">
+  <div class="wrap">
+    <h2 style="margin: 0 0 48px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Technologie.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+
+      <article class="tile" style="background: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: radial-gradient(100% 80% at 50% 10%, #8C7356, #2A221C)"><div class="ledgrid glow" style="position: absolute; inset: 18% 14% auto; height: 46%; background-size: 7px 7px; display: flex; align-items: center; justify-content: center"><span class="led" style="font-size: 52px; background-size: 7px 7px">Sale</span></div></div>
+        <h3 class="tt">Folia LED na szybę</h3>
+        <p class="td">Cienka warstwa diod na istniejącej witrynie. Z ulicy reklama, ze środka widok na ulicę.</p>
+        <p class="tf">Butiki, kawiarnie, galerie handlowe</p>
+      </article>
+
+      <article class="tile" style="background: #000; color: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: linear-gradient(#20242B, #0B0D10)">
+          <div style="position: absolute; inset: 12% 16% 0; background: repeating-linear-gradient(90deg, rgba(160,200,255,.07) 0 3px, transparent 3px 11px)"></div>
+          <div class="ledgrid glow" style="position: absolute; inset: 22% 16% auto; height: 40%; background-size: 11px 11px; display: flex; align-items: center; justify-content: center"><span class="led" style="font-size: 64px; background-size: 11px 11px">XXL</span></div>
+        </div>
+        <h3 class="tt">Transparentne panele LED</h3>
+        <p class="td">Lekkie ekrany z siatki diod na duże witryny, fasady i sceny. Wielki obraz, a światło wciąż przechodzi.</p>
+        <p class="tf" style="color: #A1A1A6">Salony, fasady, sceny eventowe</p>
+      </article>
+
+      <article class="tile" style="background: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: #1A1A1D; display: flex; align-items: center; justify-content: center">
+          <div style="position: absolute; bottom: 18%; width: 44px; height: 92px; border-radius: 14px 14px 6px 6px; background: linear-gradient(90deg, #8E8E93, #F5F5F7 45%, #8E8E93)"></div>
+          <div style="position: absolute; bottom: 14%; width: 62%; height: 6px; border-radius: 3px; background: #3A3A3E"></div>
+          <div style="position: absolute; inset: 14% 19% 20%; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: linear-gradient(135deg, rgba(255,120,80,.42), rgba(150,90,255,.30) 55%, rgba(60,200,255,.18)); display: flex; align-items: flex-start; padding: 12px"><span style="font-size: 15px; font-weight: 700; color: #fff; letter-spacing: -0.01em">Edycja limitowana</span></div>
+        </div>
+        <h3 class="tt">Transparentny OLED</h3>
+        <p class="td">Obraz na szkle w jakości telewizora, a za nim prawdziwy produkt. Gablota, która opowiada o tym, co w niej stoi.</p>
+        <p class="tf">Jubilerzy, salony samochodowe, showroomy</p>
+      </article>
+
+      <article class="tile" style="background: #000; color: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: #000; display: flex; align-items: center; justify-content: center">
+          <div style="position: absolute; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, rgba(47,123,255,.24), transparent 65%)"></div>
+          <div class="spin" style="position: absolute; width: 190px; height: 190px; border-radius: 50%; background: conic-gradient(transparent 0deg, rgba(140,190,255,.16) 8deg, transparent 16deg 90deg, rgba(140,190,255,.16) 98deg, transparent 106deg 180deg, rgba(140,190,255,.16) 188deg, transparent 196deg 270deg, rgba(140,190,255,.16) 278deg, transparent 286deg)"></div>
+          <div class="glow" style="position: relative"><span class="led" style="font-size: 64px; background-size: 5px 5px">ON</span></div>
+        </div>
+        <h3 class="tt">Hologram 3D</h3>
+        <p class="td">Obraz zawieszony w powietrzu: wiatrak LED, holobox albo iluzja sceniczna. Na zakup lub wynajem na jeden dzień.</p>
+        <p class="tf" style="color: #A1A1A6">Targi, premiery, muzea</p>
+      </article>
+
+      <article class="tile" style="background: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: radial-gradient(100% 80% at 50% 10%, #4E5A6A, #14181D); display: flex; align-items: center; justify-content: center">
+          <div style="position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid rgba(125,190,255,.35)"></div>
+          <div style="position: absolute; width: 96px; height: 96px; border-radius: 50%; border: 1.5px solid rgba(125,190,255,.6)"></div>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#DCEBFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg>
+        </div>
+        <h3 class="tt">Interaktywna witryna</h3>
+        <p class="td">Witryna reaguje na gest i ruch przechodnia. Gra, ankieta albo konfigurator, w który można wejść prosto z chodnika.</p>
+        <p class="tf">Retail, galerie handlowe, marki premium</p>
+      </article>
+
+      <article class="tile" style="background: #000; color: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: #111113; display: flex; align-items: center; justify-content: center">
+          <div style="position: relative; width: 120px; height: 190px; border-radius: 60px 60px 10px 10px; background: linear-gradient(160deg, #6E6E73, #2C2C2E 60%, #48484A); border: 2px solid #8E8E93; overflow: hidden">
+            <div style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 64px; height: 120px; border-radius: 32px 32px 0 0; background: rgba(0,0,0,.35)"></div>
+            <div style="position: absolute; left: 50%; top: 34px; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.35)"></div>
+            <div style="position: absolute; right: 10px; top: 70px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.88); color: #000; font-size: 11px; font-weight: 600">Rozmiar M</div>
+          </div>
+        </div>
+        <h3 class="tt">Inteligentne lustro</h3>
+        <p class="td">Lustro, które wyświetla treść, podpowiada rozmiar albo stylizację. Przymierzalnia, która sprzedaje.</p>
+        <p class="tf" style="color: #A1A1A6">Przymierzalnie, salony beauty, hotele</p>
+      </article>
+
+      <article class="tile" style="background: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: radial-gradient(100% 90% at 50% 0%, #3A3F48, #121418); display: flex; align-items: center; justify-content: center">
+          <div style="position: relative; width: 130px; height: 190px; border-radius: 65px / 16px; overflow: hidden; background: linear-gradient(90deg, #0B1A33, #1E4FA8 30%, #6FA8FF 50%, #1E4FA8 70%, #0B1A33)">
+            <div class="ledgrid" style="position: absolute; inset: 0; background-size: 6px 6px; background-image: radial-gradient(circle, rgba(0,0,0,.35) 0 28%, transparent 40%)"></div>
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #fff; letter-spacing: .02em">360°</div>
+          </div>
+        </div>
+        <h3 class="tt">Elastyczne ekrany</h3>
+        <p class="td">Ekran, który owija kolumnę, wygina się w łuk albo staje się ścianą. Obraz tam, gdzie płaski monitor się nie zmieści.</p>
+        <p class="tf">Galerie handlowe, hotele, lobby biurowców</p>
+      </article>
+
+      <article class="tile" style="background: #000; color: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: #0E0E10; display: flex; align-items: flex-end; justify-content: center">
+          <div style="position: absolute; top: 18%; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(125,190,255,.6); color: #DCEBFF; font-size: 13px; font-weight: 600; box-shadow: 0 0 16px rgba(47,123,255,.4)">Podnieś mnie</div>
+          <div style="position: absolute; bottom: 64px; width: 96px; height: 54px; border-radius: 40px 50px 10px 14px; background: linear-gradient(90deg, #E5E5EA, #AEAEB2)"></div>
+          <div style="width: 180px; height: 64px; background: linear-gradient(#2C2C2E, #1C1C1E); border-top: 2px solid #48484A"></div>
+        </div>
+        <h3 class="tt">Interaktywna ekspozycja</h3>
+        <p class="td">Klient podnosi produkt, a ekran obok od razu pokazuje jego historię, warianty i cenę.</p>
+        <p class="tf" style="color: #A1A1A6">Marki premium, elektronika, kosmetyki</p>
+      </article>
+
+      <article class="tile" style="background: #F5F5F7">
+        <div class="tv" aria-hidden="true" style="background: linear-gradient(#2A2F38, #101216); display: flex; align-items: center; justify-content: center">
+          <div style="position: relative; width: 104px; height: 196px; border-radius: 22px; border: 3px solid #D2D2D7; background: #0A0A0C; overflow: hidden; display: flex; align-items: center; justify-content: center">
+            <div style="width: 54px; height: 54px; transform: rotate(45deg) skew(-8deg, -8deg); border: 2px solid #7DF9FF; box-shadow: 0 0 14px rgba(125,249,255,.6), inset 0 0 14px rgba(125,249,255,.35)"></div>
+          </div>
+          <div style="position: absolute; right: 18%; top: 22%; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.9); color: #000; font-size: 12px; font-weight: 700">AR</div>
+        </div>
+        <h3 class="tt">Reklama z AR i AI</h3>
+        <p class="td">Produkt, który pojawia się w telefonie klienta, i treści, które same dopasowują się do pory dnia i odbiorcy.</p>
+        <p class="tf">Kampanie marek, galerie, eventy</p>
+      </article>
+    </div>
+
+    <div style="margin-top: 20px; border-radius: 28px; background: #000; color: #F5F5F7; padding: clamp(32px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <h3 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.04em; font-weight: 700; line-height: 1.05">Czego w Polsce jeszcze nie ma.</h3>
+        <p style="margin: 14px 0 0; font-size: 19px; line-height: 1.5; color: #A1A1A6; max-width: 32em">Śledzimy producentów i targi na świecie. Nowości, które mają sens, sprowadzamy bezpośrednio od producentów, zanim staną się powszechne. Na radarze: transparentny MicroLED.</p>
+      </div>
+      <a href="#kontakt" class="lnk" style="flex: none">Zapytaj o nowości</a>
+    </div>
+  </div>
+</section>
+
+<section id="dla-kogo" style="padding: 0 0 clamp(96px, 12vw, 160px)">
+  <div class="wrap">
+    <h2 style="margin: 0 0 40px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Dla kogo.</h2>
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 32px; border-bottom: 1px solid #D2D2D7"><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Galerie i centra handlowe</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Sieci handlowe i sklepy</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Marki premium</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Agencje reklamowe</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Salony samochodowe</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Hotele i restauracje</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Deweloperzy i architekci</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Targi, wystawy i eventy</li><li style="border-top: 1px solid #D2D2D7; padding: 20px 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; font-weight: 600">Operatorzy powierzchni reklamowych</li></ul>
+  </div>
+</section>
+
+<section id="wspolpraca" style="background: #F5F5F7; padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <h2 style="margin: 0 0 48px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Jak możesz z nami pracować.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px"><article style="background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 700">Kupujesz</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Instalacja pod klucz: projekt, montaż i serwis. Także pod Twoją marką.</p></article><article style="background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 700">Wynajmujesz</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Na event, sezon albo kampanię. Przywozimy, ustawiamy, odbieramy.</p></article><article style="background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 700">Abonament</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Treści z AI i zdalne zarządzanie ekranami w stałej miesięcznej opłacie.</p></article><article style="background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 700">Dla agencji</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Realizujemy instalacje dla Twoich klientów, a Ty zostajesz twarzą projektu.</p></article></div>
+  </div>
+</section>
+
+<section id="koncepcje" style="background: #fff; padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <h2 style="margin: 0; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Jak to może wyglądać.</h2>
+    <p style="margin: 20px 0 56px; font-size: 21px; line-height: 1.5; color: #6E6E73; max-width: 30em">To wizualizacje koncepcyjne, nie zrealizowane wdrożenia. Twoją przygotujemy, zanim cokolwiek postanowisz.</p>
+    <div class="masonry">
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 3 / 4; background: radial-gradient(100% 70% at 50% 0%, #5B4632, #120E0B)"><div class="ledgrid glow" style="position: absolute; inset: 14% 10% auto; height: 40%; background-size: 7px 7px; display: flex; align-items: center; justify-content: center"><span class="led" style="font-size: 54px; background-size: 7px 7px; text-align: center">Nowa<br>kolekcja</span></div></div>
+        <figcaption style="margin-top: 12px; font-size: 15px; font-weight: 500">Butik: folia LED na witrynie</figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 1 / 1; background: #000; display: flex; align-items: center; justify-content: center"><div style="width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(47,123,255,.35), transparent 66%)"></div><div class="glow" style="position: absolute"><span class="led" style="font-size: 46px; background-size: 5px 5px">Premiera</span></div></div>
+        <figcaption style="margin-top: 12px; font-size: 15px; font-weight: 500">Hologram na premierze produktu</figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 4 / 5; background: radial-gradient(100% 70% at 50% 0%, #6E5A44, #1B1510)"><div class="ledgrid glow" style="position: absolute; inset: 12% 12% auto; height: 52%; background-size: 6px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><span class="led" style="font-size: 34px; background-size: 6px 6px">Flat white</span><span class="led" style="font-size: 34px; background-size: 6px 6px">12 zł</span></div></div>
+        <figcaption style="margin-top: 12px; font-size: 15px; font-weight: 500">Kawiarnia: menu dnia na szybie</figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 4 / 3; background: linear-gradient(#1F2328, #0B0D10)"><div class="ledgrid glow" style="position: absolute; inset: 18% 8% auto; height: 46%; background-size: 7px 7px; display: flex; align-items: center; justify-content: center"><span class="led" style="font-size: 46px; background-size: 7px 7px">Jazda próbna</span></div></div>
+        <figcaption style="margin-top: 12px; font-size: 15px; font-weight: 500">Salon samochodowy: panel LED w oknie</figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 3 / 4; background: #0A0A0C; display: flex; align-items: center; justify-content: center"><div class="spin" style="position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(rgba(140,190,255,.18) 0 6deg, transparent 6deg 120deg, rgba(140,190,255,.18) 120deg 126deg, transparent 126deg 240deg, rgba(140,190,255,.18) 240deg 246deg, transparent 246deg)"></div><div class="glow" style="position: relative"><span class="led" style="font-size: 56px; background-size: 6px 6px">Stoisko</span></div></div>
+        <figcaption style="margin-top: 12px; font-size: 15px; font-weight: 500">Stoisko targowe: hologram 3D</figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img" style="aspect-ratio: 1 / 1; background: radial-gradient(100% 80% at 50% 0%, #4A4A52, #101012)"><div class="ledgrid glow" style="position: absolute; inset: 20% 12% auto; height: 40%; background-size: 6px 6px; display: flex; align-items: center; justify-content: center"><span class="led" style="font-size: 40px; background-size: 6px 6px">Zaręczyny?</span></div></div>
+        <figcaption style="margin-top: 12px; font-size: 15px; font-weight: 500">Jubiler: transparentny OLED w gablocie</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding: clamp(96px, 12vw, 160px) 0">
+  <div class="wrap">
+    <h2 style="margin: 0 0 56px; font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.05em; line-height: 1; font-weight: 700">Od rozmowy do pierwszego ekranu.</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px 32px">
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">1</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Rozmowa</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Pokazujesz witrynę albo opowiadasz o wydarzeniu.</p></li>
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">2</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Dobór i wizualizacja</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Wybieramy technologię i pokazujemy efekt na zdjęciu Twojego miejsca, z wyceną.</p></li>
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">3</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Pilotaż</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Jedna witryna albo jeden event. Sprawdzasz w praktyce.</p></li>
+      <li style="border-top: 1px solid #D2D2D7; padding-top: 24px"><div style="font-size: 15px; color: #6E6E73">4</div><h3 style="margin: 8px 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600">Opieka</h3><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #6E6E73">Nowe treści i serwis w stałej miesięcznej opłacie.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="kontakt" style="background: #000; color: #F5F5F7; padding: clamp(96px, 12vw, 160px) 0 0">
+  <div class="wrap">
+    <h2 style="margin: 0; font-size: clamp(56px, 10vw, 128px); letter-spacing: -0.055em; line-height: .92; font-weight: 700; max-width: 10ch">Zacznij od jednego ekranu.</h2>
+    <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 64px">
+      <div style="flex: 1 1 280px; min-width: 0">
+        <p style="margin: 0; font-size: 21px; line-height: 1.5; color: #A1A1A6; max-width: 20em">Napisz, gdzie chcesz pokazać obraz: witryna, salon, stoisko czy scena. Odpiszemy z propozycją technologii i wizualizacją.</p>
+        <p style="margin: 32px 0 0; font-size: 19px; line-height: 1.8">[E-MAIL]<br>[TELEFON]</p>
+      </div>
+      <form style="flex: 1.4 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px">
+        <label class="field">Imię<input type="text" name="imie" autocomplete="given-name"></label>
+        <label class="field">Firma<input type="text" name="firma" autocomplete="organization"></label>
+        <label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
+        <label class="field">Interesuje mnie<select name="temat"><option>Folia LED na szybę</option><option>Transparentne panele LED</option><option>Transparentny OLED</option><option>Hologram 3D</option><option>Interaktywna witryna</option><option>Inteligentne lustro</option><option>Elastyczne ekrany</option><option>Interaktywna ekspozycja</option><option>Reklama z AR i AI</option><option>Wynajem na event</option><option>Jeszcze nie wiem</option></select></label>
+        <label class="field" style="grid-column: 1 / -1">Wiadomość<textarea name="wiadomosc" rows="3" style="resize: vertical"></textarea></label>
+        <label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #A1A1A6"><input type="checkbox" name="zgoda" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #2F7BFF">Zgadzam się na kontakt w sprawie tego zapytania. Dane wykorzystamy tylko w tym celu.</label>
+        <div style="grid-column: 1 / -1"><button type="button" class="pill pill-w" style="border: 0; font-family: inherit; cursor: pointer">Wyślij zapytanie</button></div>
+      </form>
+    </div>
+  </div>
+  <footer class="wrap" style="margin-top: clamp(96px, 10vw, 140px); padding-bottom: 28px; font-size: 13px; color: #86868B">
+    <div style="border-top: 1px solid #2B2B2E; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span>ShowON – Beyond Display. Projekt AllON.</span><span>© 2026</span></div>
+  </footer>
+</section>
+
+</div>
+</body></html>
