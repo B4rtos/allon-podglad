@@ -45,6 +45,21 @@ a{color:inherit}
 .field textarea::placeholder{color:#5A5A60}
 @media (prefers-reduced-motion:no-preference){.brief::before{animation:ccspin 7s linear infinite}.send::after{animation:sweep 3.6s ease-in-out infinite}}
 @keyframes ccspin{to{--cc:360deg}}@keyframes sweep{55%,100%{transform:translateX(130%)}}
+.logo{display:inline-flex;align-items:flex-end;gap:0;text-decoration:none;color:#F5F5F7;font-weight:600;font-size:21px;letter-spacing:-0.02em;line-height:1;height:22px}
+.logo i{display:inline-block;width:1.6px;height:21px;margin:0 2.2px;background:linear-gradient(#7DF9FF,#E9FFFF);border-radius:2px;box-shadow:0 0 6px rgba(125,249,255,.9),0 0 14px rgba(125,249,255,.5);position:relative;overflow:hidden}
+.logo i:first-of-type{margin-left:2px}.logo i+span{margin-left:2px}
+.logo i::after{content:"";position:absolute;left:0;right:0;height:6px;background:#fff;box-shadow:0 0 8px #fff;opacity:.9;top:100%}
+.cap{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(125,249,255,.14)}
+.nl{position:relative;text-decoration:none;font-size:14px;color:#C7C7CC;padding:7px 14px;border-radius:999px;transition:color .2s,background-color .2s}
+.nl:hover{color:#fff;background:rgba(125,249,255,.08)}
+.nl.on{color:#EFFFFF;background:rgba(125,249,255,.12)}
+.nl.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#7DF9FF;box-shadow:0 0 8px #7DF9FF}
+.cta{position:relative;overflow:hidden;text-decoration:none;color:#00161A;background:#7DF9FF;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(125,249,255,.6),0 6px 26px -6px rgba(125,249,255,.7)}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);transform:translateX(-130%)}
+.nl:focus-visible,.cta:focus-visible,.logo:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.logo i::after{animation:llpulse 2.8s cubic-bezier(.5,0,.5,1) infinite}.logo i+i::after{animation-delay:1.4s}.cta::after{animation:sweep 4.2s ease-in-out infinite}}
+@keyframes llpulse{0%{top:100%}45%{top:-6px}100%{top:-6px}}
+@media (max-width:560px){.cap{display:none}}
 .node{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;color:#EFFFFF;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 6%,rgba(125,249,255,.55) 14%,rgba(60,120,255,.35) 45%,rgba(10,20,40,.9) 78%);box-shadow:0 0 22px rgba(125,249,255,.35),inset -8px -10px 18px rgba(0,0,0,.55),inset 4px 6px 10px rgba(255,255,255,.25);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .svc{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.2fr);gap:16px 40px;align-items:center;padding:28px 0;border-top:1px solid #2B2B2E}
 @media (max-width:760px){.svc{grid-template-columns:1fr}}
@@ -67,12 +82,10 @@ a{color:inherit}
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(255,255,255,.08)">
   <div class="wrap" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-    <a href="#top" style="text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.03em">AllON</a>
-    <nav aria-label="Główna" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; color: #D2D2D7">
-      <a class="nl" href="#uslugi">Usługi</a>
-      <a class="nl" href="#realizacje">Realizacje</a>
-      <a class="nl" href="#zespol">Zespół</a>
-      <a href="#kontakt" style="text-decoration: none; color: #000; background: #7DF9FF; padding: 7px 16px; border-radius: 999px; font-weight: 500">Wyceń projekt</a>
+    <a href="#top" class="logo" aria-label="AllON, na początek strony"><span>A</span><i></i><i></i><span>ON</span></a>
+    <nav aria-label="Główna" style="display: flex; align-items: center; gap: 12px">
+      <div class="cap"><a class="nl" href="#uslugi">Usługi</a><a class="nl" href="#realizacje">Realizacje</a><a class="nl" href="#zespol">Zespół</a></div>
+      <a class="cta" href="#kontakt">Wyceń projekt</a>
     </nav>
   </div>
 </header>
@@ -236,4 +249,5 @@ a{color:inherit}
 <script>(function(){var v=document.querySelectorAll('video.vplay');if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})();</script>
 <script>(function(){if(window.matchMedia&&matchMedia('(hover: none)').matches){document.querySelectorAll('#realizacje video').forEach(function(v){v.removeAttribute('controls');v.controls=false;v.setAttribute('playsinline','');v.muted=true})}})();</script>
 <script>(function(){var f=document.querySelector('form.brief');if(!f)return;var h=f.querySelector('input[name=usluga]');f.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){f.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');h.value=c.textContent})});f.addEventListener('submit',function(){var m=f.querySelector('.brief-msg');if(m)m.hidden=false})})();</script>
+<script>(function(){var L={};document.querySelectorAll('.cap .nl').forEach(function(a){L[a.getAttribute('href').slice(1)]=a});if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){var a=L[e.target.id];if(!a)return;if(e.isIntersecting){Object.keys(L).forEach(function(k){L[k].classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});Object.keys(L).forEach(function(id){var el=document.getElementById(id);if(el)o.observe(el)})})();</script>
 </body></html>
