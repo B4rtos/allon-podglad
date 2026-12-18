@@ -23,9 +23,8 @@ a{color:inherit}
 @keyframes flick{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.72}48%{opacity:1}72%{opacity:.9}73%{opacity:1}}
 .holo-text{background:linear-gradient(100deg,#7DF9FF 0%,#B48CFF 45%,#FF9BE0 70%,#C6FF9B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .allon-mark .am-l{transform-box:fill-box;transform-origin:50% 100%}
-.allon-mark .am-flow{animation:amflow .55s linear infinite,amflick 1.7s steps(2) infinite}.allon-mark .am-flow2{animation-delay:-.27s,-.8s}
-@keyframes amflick{50%{opacity:.55}}
-@keyframes amflow{to{stroke-dashoffset:-112}}
+.allon-mark .am-flow{stroke-dashoffset:20;animation:amflow 1.1s cubic-bezier(.6,0,.4,1) infinite alternate}.allon-mark .am-flow2{animation-delay:-.55s}
+@keyframes amflow{from{stroke-dashoffset:20}to{stroke-dashoffset:-98}}
 @media (prefers-reduced-motion:no-preference){
 .allon-mark .am-l{transform:scaleY(0)}.allon-mark .am-flow{opacity:0}.allon-mark .am-letters{opacity:0;transform:translateY(8px)}
 .allon-mark.go .am-l{transform:scaleY(1);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
@@ -132,7 +131,7 @@ a{color:inherit}
       <img src="zespol_ai.jpg" alt="Siedmiu agentów AI krąży wokół wspólnego centrum: plan, radar, analiza, projekt, wideo, kod i kontrola jakości" width="1536" height="1024" style="display:block;width:100%;height:auto" loading="lazy">
       <svg class="allon-mark" viewBox="0 0 1536 1024" aria-label="AllON" role="img" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
         <defs>
-          <filter id="am-glow" x="-300%" y="-50%" width="700%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="am-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feFlood flood-color="#7DF9FF" flood-opacity=".8"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="am-glow" x="-300%" y="-50%" width="700%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="am-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feFlood flood-color="#7DF9FF" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           <radialGradient id="am-shade"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
           <linearGradient id="am-beam" gradientUnits="userSpaceOnUse" x1="0" y1="556" x2="0" y2="458"><stop offset="0" stop-color="#E6FFFF"/><stop offset=".55" stop-color="#7DF9FF"/><stop offset="1" stop-color="#7DF9FF" stop-opacity=".35"/></linearGradient>
         </defs>
@@ -141,10 +140,10 @@ a{color:inherit}
         <g class="am-beams" filter="url(#am-glow)">
           <line class="am-l" x1="757" y1="556" x2="757" y2="458" stroke="url(#am-beam)" stroke-width="2.2" stroke-linecap="round"/>
           <line class="am-l" x1="777" y1="556" x2="777" y2="458" stroke="url(#am-beam)" stroke-width="2.2" stroke-linecap="round"/>
-          <line class="am-flow" x1="757" y1="556" x2="757" y2="458" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 46"/>
-          <line class="am-flow am-flow2" x1="777" y1="556" x2="777" y2="458" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 46"/>
+          <line class="am-flow" x1="757" y1="556" x2="757" y2="458" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 400"/>
+          <line class="am-flow am-flow2" x1="777" y1="556" x2="777" y2="458" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 400"/>
         </g>
-        <g class="am-letters" filter="url(#am-soft)" fill="#EFFFFF" font-family="Geist, system-ui, sans-serif" font-weight="600" font-size="60">
+        <g class="am-letters" filter="url(#am-soft)" fill="#EFFFFF" font-family="Geist, system-ui, sans-serif" font-weight="300" font-size="60">
           <text x="744" y="532" text-anchor="end">A</text>
           <text x="789" y="532">ON</text>
         </g>
