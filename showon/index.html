@@ -27,6 +27,30 @@ a{color:inherit}
 .masonry{columns:3 300px;column-gap:20px}
 .pin{break-inside:avoid;margin:0 0 20px;display:block}
 .pin-img{border-radius:20px;overflow:hidden;position:relative}
+.logo{text-decoration:none;color:#fff;font-weight:700;font-size:19px;letter-spacing:-0.02em}
+.logo b{font-weight:800;color:transparent;background:linear-gradient(100deg,#5EA2FF 0 38%,#fff 46% 54%,#5EA2FF 62% 100%);background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 6px rgba(94,162,255,.6))}
+.logo .bd{font-weight:400;color:#86868B}
+.cap{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(94,162,255,.18)}
+.nl{position:relative;text-decoration:none;font-size:14px;color:#C7C7CC;padding:7px 14px;border-radius:999px;transition:color .2s,background-color .2s}
+.nl:hover{color:#fff;background:rgba(94,162,255,.10)}
+.nl.on{color:#fff;background:rgba(94,162,255,.16)}
+.nl.on::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#5EA2FF;box-shadow:0 0 8px #5EA2FF}
+.cta{position:relative;overflow:hidden;text-decoration:none;color:#fff;background:#2F7BFF;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(94,162,255,.7),0 6px 26px -6px rgba(94,162,255,.8)}
+.cta::after,.send::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-130%)}
+@property --cc{syntax:'<angle>';inherits:false;initial-value:0deg}
+.brief{position:relative;border-radius:28px;padding:clamp(24px,4vw,44px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(94,162,255,.15);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brief::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--cc),transparent 0 74%,rgba(94,162,255,.4) 82%,#EAF3FF 86%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{border:1px solid #3A3A3F;border-radius:999px;padding:10px 18px;background:transparent;color:#D2D2D7;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.chip:hover{border-color:#5EA2FF}
+.chip[aria-pressed="true"]{border-color:#5EA2FF;background:#2F7BFF;color:#fff;box-shadow:0 0 26px rgba(94,162,255,.5)}
+.chip:focus-visible,.send:focus-visible,.nl:focus-visible,.cta:focus-visible,.logo:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.send{position:relative;overflow:hidden;border:0;cursor:pointer;font:inherit;font-size:18px;font-weight:600;color:#fff;background:#2F7BFF;border-radius:999px;min-height:56px;padding:0 34px;box-shadow:0 0 0 1px rgba(94,162,255,.7),0 12px 44px -10px rgba(94,162,255,.75)}
+.brief-msg{margin:0;font-size:15px;color:#5EA2FF}
+.field textarea::placeholder{color:#5A5A60}
+@media (prefers-reduced-motion:no-preference){.brief::before{animation:ccspin 7s linear infinite}.send::after{animation:sweep 3.6s ease-in-out infinite}.cta::after{animation:sweep 4.2s ease-in-out infinite}.logo b{animation:onmove 2.4s cubic-bezier(.5,0,.5,1) infinite alternate}}
+@keyframes ccspin{to{--cc:360deg}}@keyframes sweep{55%,100%{transform:translateX(130%)}}@keyframes onmove{to{background-position:0 0}}
+@media (max-width:560px){.cap{display:none}.logo .bd{display:none}}
 .field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:#A1A1A6}
 .field input,.field select,.field textarea{font:inherit;font-size:18px;color:#fff;background:transparent;border:0;border-bottom:1px solid #48484C;padding:10px 0;border-radius:0;width:100%}
 .field select option{color:#000}
@@ -37,12 +61,10 @@ a{color:inherit}
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px)">
   <div class="wrap" style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-    <a href="#top" style="text-decoration: none; color: #fff; font-weight: 700; font-size: 19px; letter-spacing: -0.02em">ShowON <span style="font-weight: 400; color: #86868B">Beyond Display</span></a>
-    <nav aria-label="Główna" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); font-size: 14px; color: #D2D2D7">
-      <a class="nl" href="#technologie" style="text-decoration: none">Technologie</a>
-            <a class="nl" href="#dla-kogo" style="text-decoration: none">Dla kogo</a>
-      <a class="nl" href="#wspolpraca" style="text-decoration: none">Współpraca</a>
-      <a href="#kontakt" style="text-decoration: none; color: #fff; background: #2F7BFF; padding: 7px 16px; border-radius: 999px; font-weight: 500">Demo</a>
+    <a href="#top" class="logo" aria-label="ShowON Beyond Display, na początek strony">Show<b>ON</b> <span class="bd">Beyond Display</span></a>
+    <nav aria-label="Główna" style="display: flex; align-items: center; gap: 12px">
+      <div class="cap"><a class="nl" href="#technologie">Technologie</a><a class="nl" href="#dla-kogo">Dla kogo</a><a class="nl" href="#wspolpraca">Współpraca</a></div>
+      <a class="cta" href="#kontakt">Demo</a>
     </nav>
   </div>
 </header>
@@ -243,21 +265,24 @@ a{color:inherit}
   </div>
 </section>
 
-<section id="kontakt" style="background: #000; color: #F5F5F7; padding: clamp(96px, 12vw, 160px) 0 0">
+<section id="kontakt" style="background: radial-gradient(55% 45% at 72% 58%, rgba(94,162,255,.12), transparent 70%), #000; color: #F5F5F7; padding: clamp(96px, 12vw, 160px) 0 0">
   <div class="wrap">
     <h2 style="margin: 0; font-size: clamp(56px, 10vw, 128px); letter-spacing: -0.055em; line-height: .92; font-weight: 700; max-width: 10ch">Zacznij od jednego ekranu</h2>
     <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 64px">
       <div style="flex: 1 1 280px; min-width: 0">
         <p style="margin: 0; font-size: 21px; line-height: 1.5; color: #A1A1A6; max-width: 20em">Napisz, gdzie chcesz pokazać obraz: witryna, salon, stoisko czy scena. Odpiszemy z propozycją technologii i wizualizacją.</p>
       </div>
-      <form style="flex: 1.4 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px">
+      <form class="brief" style="flex: 1.4 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 28px" onsubmit="return false">
         <label class="field">Imię<input type="text" name="imie" autocomplete="given-name"></label>
         <label class="field">Firma<input type="text" name="firma" autocomplete="organization"></label>
-        <label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
-        <label class="field">Interesuje mnie<select name="temat"><option>Folia LED na szybę</option><option>Transparentne panele LED</option><option>Transparentny OLED</option><option>Hologram 3D</option><option>Interaktywna witryna</option><option>Inteligentne lustro</option><option>Elastyczne ekrany</option><option>Interaktywna ekspozycja</option><option>Reklama z AR i AI</option><option>Wynajem na event</option><option>Jeszcze nie wiem</option></select></label>
-        <label class="field" style="grid-column: 1 / -1">Wiadomość<textarea name="wiadomosc" rows="3" style="resize: vertical"></textarea></label>
-        <label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #A1A1A6"><input type="checkbox" name="zgoda" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #2F7BFF">Zgadzam się na kontakt w sprawie tego zapytania. Dane wykorzystamy tylko w tym celu.</label>
-        <div style="grid-column: 1 / -1"><button type="button" class="pill pill-w" style="border: 0; font-family: inherit; cursor: pointer">Wyślij zapytanie</button></div>
+        <label class="field" style="grid-column: 1 / -1">E-mail<input type="email" name="email" autocomplete="email"></label>
+        <div class="field" style="grid-column: 1 / -1">Interesuje mnie
+          <div class="chips" role="group" aria-label="Technologia"><button type="button" class="chip" aria-pressed="true">Folia LED na szybę</button><button type="button" class="chip" aria-pressed="false">Transparentne panele LED</button><button type="button" class="chip" aria-pressed="false">Transparentny OLED</button><button type="button" class="chip" aria-pressed="false">Hologram 3D</button><button type="button" class="chip" aria-pressed="false">Interaktywna witryna</button><button type="button" class="chip" aria-pressed="false">Inteligentne lustro</button><button type="button" class="chip" aria-pressed="false">Elastyczne ekrany</button><button type="button" class="chip" aria-pressed="false">Interaktywna ekspozycja</button><button type="button" class="chip" aria-pressed="false">Reklama z AR i AI</button><button type="button" class="chip" aria-pressed="false">Wynajem na event</button><button type="button" class="chip" aria-pressed="false">Jeszcze nie wiem</button></div>
+          <input type="hidden" name="temat" value="Folia LED na szybę">
+        </div>
+        <label class="field" style="grid-column: 1 / -1">Wiadomość<textarea name="wiadomosc" rows="3" style="resize: vertical" placeholder="Gdzie chcesz pokazać obraz i jak duża jest witryna lub przestrzeń"></textarea></label>
+        <label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #A1A1A6"><input type="checkbox" name="zgoda" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #5EA2FF">Zgadzam się na kontakt w sprawie tego zapytania. Dane wykorzystamy tylko w tym celu.</label>
+        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><button type="submit" class="send">Wyślij zapytanie</button><p class="brief-msg" role="status" hidden>To podgląd strony. Wysyłka zostanie włączona przy publikacji</p></div>
       </form>
     </div>
   </div>
@@ -267,4 +292,7 @@ a{color:inherit}
 </section>
 
 </div>
+<script>(function(){var f=document.querySelector('form.brief');if(f){var h=f.querySelector('input[type=hidden]');f.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){f.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');h.value=c.textContent})});f.addEventListener('submit',function(){var m=f.querySelector('.brief-msg');if(m)m.hidden=false})}
+var L={};document.querySelectorAll('.cap .nl').forEach(function(a){L[a.getAttribute('href').slice(1)]=a});if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){var a=L[e.target.id];if(a&&e.isIntersecting){Object.keys(L).forEach(function(k){L[k].classList.remove('on')});a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});Object.keys(L).forEach(function(id){var el=document.getElementById(id);if(el)o.observe(el)})}
+if(window.matchMedia&&matchMedia('(hover: none)').matches){document.querySelectorAll('video').forEach(function(v){v.removeAttribute('controls');v.controls=false;v.muted=true})}})();</script>
 </body></html>
