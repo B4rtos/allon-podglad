@@ -35,7 +35,7 @@ a{color:inherit}
 @media (max-width:760px){.svc{grid-template-columns:1fr}}
 .svct{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
 .tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform:perspective(900px) rotateX(0) rotateY(0)}
-.tilt:hover{transform:perspective(900px) rotateX(5deg) rotateY(-7deg) translateY(-6px);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+@media (hover:hover){.tilt:hover{transform:perspective(900px) rotateX(5deg) rotateY(-7deg) translateY(-6px);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}}
 .screen{animation:sway 9s ease-in-out infinite;transform-style:preserve-3d}
 @keyframes sway{0%,100%{transform:perspective(1100px) rotateY(-16deg) rotateX(4deg) translateY(0)}50%{transform:perspective(1100px) rotateY(-4deg) rotateX(1deg) translateY(-10px)}}
 .masonry{columns:3 300px;column-gap:20px}
@@ -216,4 +216,5 @@ a{color:inherit}
 </div>
 <script>(function(){var m=document.querySelectorAll('.allon-mark');if(!('IntersectionObserver' in window)){m.forEach(function(e){e.classList.add('go')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');o.unobserve(e.target)}})},{threshold:.4});m.forEach(function(e){o.observe(e)})})();</script>
 <script>(function(){var v=document.querySelectorAll('video.vplay');if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})();</script>
+<script>(function(){if(window.matchMedia&&matchMedia('(hover: none)').matches){document.querySelectorAll('#realizacje video').forEach(function(v){v.removeAttribute('controls');v.controls=false;v.setAttribute('playsinline','');v.muted=true})}})();</script>
 </body></html>
