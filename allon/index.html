@@ -117,6 +117,24 @@ a{color:inherit}
         <div class="pin-img tilt" style="aspect-ratio: 1 / 1; background: #0A0A0C; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; padding: 8px"><img src="still_butik.jpg" alt="Butik z folią LED" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block"><img src="still_salon.jpg" alt="Salon z panelem LED" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block"><img src="still_jubiler.jpg" alt="Gablota z OLED" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block"><img src="still_lustro.jpg" alt="Inteligentne lustro" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block"></div>
         <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">ShowON</strong><br><span style="color: #6E6E73">Seria kadrów do social media</span></figcaption>
       </figure>
+      <figure class="pin">
+        <div class="pin-img tilt" style="aspect-ratio: 9 / 16; background: #000">
+          <video class="vplay" src="obiekton_hydraulika_rolka_9x16.mp4" poster="obiekton_hydraulika_rolka_9x16_poster.jpg" muted loop playsinline controls preload="none" aria-label="Rolka ObiektON: hydraulika" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">ObiektON</strong><br><span style="color: #6E6E73">Reklama wideo AI, 15 s, 9:16</span></figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img tilt" style="aspect-ratio: 9 / 16; background: #000">
+          <video class="vplay" src="gniotki_rolka_9x16.mp4" poster="gniotki_rolka_9x16_poster.jpg" muted loop playsinline controls preload="none" aria-label="Rolka GNIOTKI" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">GNIOTKI</strong><br><span style="color: #6E6E73">Reklama wideo AI, 15 s, 9:16</span></figcaption>
+      </figure>
+      <figure class="pin">
+        <div class="pin-img tilt" style="aspect-ratio: 16 / 9; background: #000">
+          <video class="vplay" src="obiekton_elektryka_rolka_16x9.mp4" poster="obiekton_elektryka_rolka_16x9_poster.jpg" muted loop playsinline controls preload="none" aria-label="Rolka ObiektON: elektryka" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 15px"><strong style="font-weight: 600">ObiektON</strong><br><span style="color: #6E6E73">Reklama wideo AI, 14 s, 16:9</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -198,4 +216,5 @@ a{color:inherit}
 
 </div>
 <script>(function(){var m=document.querySelectorAll('.allon-mark');if(!('IntersectionObserver' in window)){m.forEach(function(e){e.classList.add('go')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');o.unobserve(e.target)}})},{threshold:.4});m.forEach(function(e){o.observe(e)})})();</script>
+<script>(function(){var v=document.querySelectorAll('video.vplay');if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})();</script>
 </body></html>
