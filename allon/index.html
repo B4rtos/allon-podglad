@@ -31,6 +31,20 @@ a{color:inherit}
 @keyframes ampulse{50%{opacity:.82}}}
 @media (prefers-reduced-motion:reduce){.allon-mark .am-sparks{display:none}}
 @media (max-width:640px){ol.agents{grid-template-columns:1fr 1fr!important}ol.agents li{align-items:center;text-align:center}ol.agents li:last-child{grid-column:1/-1}}
+@property --cc{syntax:'<angle>';inherits:false;initial-value:0deg}
+.brief{position:relative;border-radius:28px;padding:clamp(24px,4vw,44px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(125,249,255,.13);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brief::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--cc),transparent 0 74%,rgba(125,249,255,.35) 82%,#E9FFFF 86%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{border:1px solid #3A3A3F;border-radius:999px;padding:10px 18px;background:transparent;color:#D2D2D7;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.chip:hover{border-color:#7DF9FF}
+.chip[aria-pressed="true"]{border-color:#7DF9FF;background:#7DF9FF;color:#00161A;box-shadow:0 0 26px rgba(125,249,255,.45)}
+.chip:focus-visible,.send:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.send{position:relative;overflow:hidden;border:0;cursor:pointer;font:inherit;font-size:18px;font-weight:600;color:#00161A;background:#7DF9FF;border-radius:999px;min-height:56px;padding:0 34px;box-shadow:0 0 0 1px rgba(125,249,255,.6),0 12px 44px -10px rgba(125,249,255,.65)}
+.send::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 50%,transparent 70%);transform:translateX(-130%)}
+.brief-msg{margin:0;font-size:15px;color:#7DF9FF}
+.field textarea::placeholder{color:#5A5A60}
+@media (prefers-reduced-motion:no-preference){.brief::before{animation:ccspin 7s linear infinite}.send::after{animation:sweep 3.6s ease-in-out infinite}}
+@keyframes ccspin{to{--cc:360deg}}@keyframes sweep{55%,100%{transform:translateX(130%)}}
 .node{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;color:#EFFFFF;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 6%,rgba(125,249,255,.55) 14%,rgba(60,120,255,.35) 45%,rgba(10,20,40,.9) 78%);box-shadow:0 0 22px rgba(125,249,255,.35),inset -8px -10px 18px rgba(0,0,0,.55),inset 4px 6px 10px rgba(255,255,255,.25);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .svc{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.2fr);gap:16px 40px;align-items:center;padding:28px 0;border-top:1px solid #2B2B2E}
 @media (max-width:760px){.svc{grid-template-columns:1fr}}
@@ -192,20 +206,23 @@ a{color:inherit}
 </section>
 
 <!-- CONTACT -->
-<section id="kontakt" style="padding: clamp(96px, 12vw, 160px) 0 0">
+<section id="kontakt" style="padding: clamp(96px, 12vw, 160px) 0 0; background: radial-gradient(55% 45% at 72% 58%, rgba(125,249,255,.10), transparent 70%), #000">
   <div class="wrap">
     <h2 style="margin: 0; font-size: clamp(56px, 10vw, 128px); letter-spacing: -0.055em; line-height: .92; font-weight: 700; max-width: 10ch">Masz projekt? Pokaż brief</h2>
     <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 64px">
       <div style="flex: 1 1 280px; min-width: 0">
         <p style="margin: 0; font-size: 21px; line-height: 1.5; color: #A1A1A6; max-width: 20em">Odpiszemy z koncepcją i wyceną</p>
       </div>
-      <form style="flex: 1.4 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px">
+      <form class="brief" style="flex: 1.4 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 28px" onsubmit="return false">
         <label class="field">Imię<input type="text" name="imie" autocomplete="given-name"></label>
         <label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
-        <label class="field" style="grid-column: 1 / -1">Czego potrzebujesz<select name="usluga"><option>Reklama wideo AI</option><option>Grafiki do social media</option><option>Prezentacja</option><option>Strona lub landing page</option><option>Aplikacja</option><option>Wizualizacja</option><option>Coś innego</option></select></label>
-        <label class="field" style="grid-column: 1 / -1">Brief<textarea name="brief" rows="3" style="resize: vertical"></textarea></label>
+        <div class="field" style="grid-column: 1 / -1">Czego potrzebujesz
+          <div class="chips" role="group" aria-label="Rodzaj zlecenia"><button type="button" class="chip" aria-pressed="true">Reklama wideo</button><button type="button" class="chip" aria-pressed="false">Grafiki</button><button type="button" class="chip" aria-pressed="false">Prezentacja</button><button type="button" class="chip" aria-pressed="false">Strona</button><button type="button" class="chip" aria-pressed="false">Aplikacja</button><button type="button" class="chip" aria-pressed="false">Coś innego</button></div>
+          <input type="hidden" name="usluga" value="Reklama wideo">
+        </div>
+        <label class="field" style="grid-column: 1 / -1">Brief<textarea name="brief" rows="3" style="resize: vertical" placeholder="Co chcesz osiągnąć, dla kogo i na kiedy"></textarea></label>
         <label style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #A1A1A6"><input type="checkbox" name="zgoda" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: #7DF9FF">Zgadzam się na kontakt w sprawie tego zapytania. Dane wykorzystamy tylko w tym celu.</label>
-        <div style="grid-column: 1 / -1"><button type="button" class="pill pill-w" style="border: 0; font-family: inherit; cursor: pointer">Wyślij brief</button></div>
+        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px"><button type="submit" class="send">Wyślij brief</button><p class="brief-msg" role="status" hidden>To podgląd strony. Wysyłka zostanie włączona przy publikacji</p></div>
       </form>
     </div>
   </div>
@@ -218,4 +235,5 @@ a{color:inherit}
 <script>(function(){var m=document.querySelectorAll('.allon-mark');if(!('IntersectionObserver' in window)){m.forEach(function(e){e.classList.add('go')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');o.unobserve(e.target)}})},{threshold:.4});m.forEach(function(e){o.observe(e)})})();</script>
 <script>(function(){var v=document.querySelectorAll('video.vplay');if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})();</script>
 <script>(function(){if(window.matchMedia&&matchMedia('(hover: none)').matches){document.querySelectorAll('#realizacje video').forEach(function(v){v.removeAttribute('controls');v.controls=false;v.setAttribute('playsinline','');v.muted=true})}})();</script>
+<script>(function(){var f=document.querySelector('form.brief');if(!f)return;var h=f.querySelector('input[name=usluga]');f.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){f.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');h.value=c.textContent})});f.addEventListener('submit',function(){var m=f.querySelector('.brief-msg');if(m)m.hidden=false})})();</script>
 </body></html>
